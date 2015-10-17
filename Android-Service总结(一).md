@@ -14,7 +14,7 @@ Service是在后台长时间运行，不需要界面的组件。
 如果在AndroidMainfest.xml文件的Service声明中不额外指定进程的话（android:process），Service执行时只会在当前线程中执行。
 所以，为了避免ANR错误，在需要的时候要创建新的线程来执行Service类中的任务。建议采用HandlerThread或者AsyncTask工具类来实现后台操作。
 
-####创建Service：
+####Service的几个重要方法：
 创建Service需要继承Service类并实现相关的回调方法。这些方法处理Service的生命周期和Service与其他组件的绑定操作。 
 onCreate():在第一次创建Service时调用进行初始化操作，如果Service一直运行，则第二次开始不再调用该方法。 
 onStartCommand():调用startService时执行该方法，方法内部调用了onStart()方法。 
@@ -29,4 +29,14 @@ onDestroy():最后执行，用来清理线程、已注册的监听器、接收�
 如果被释放，当资源充足时，Service会重启。所以你要设计好重启后的操作。
 
 ####在manifest文件中声明
+略
+
+####创建Service：
+1继承Service类
+Service类是Service的基础类，继承这个类的话需要自己创建新的线程执行Service操作。
+2继承IntentService类
+IntentService类继承了Service类，实现了工作线程处理Service操作。如果不需要同时处理多个请求的话最好继承该类。
+需要实现onHandleIntent()方法执行后台操作。
+
+
 
