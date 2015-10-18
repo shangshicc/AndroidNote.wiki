@@ -33,10 +33,10 @@ onDestroy():最后执行，用来清理线程、已注册的监听器、接收�
 
 ####创建Service：
 1继承Service类
-Service类是Service的基础类，继承这个类的话需要自己创建新的线程执行Service操作。
+Service类是Service的基础类，继承这个类的话需要自己创建新的线程执行Service操作。    
 2继承IntentService类
 IntentService类继承了Service类，实现了工作线程处理Service操作。如果不需要同时处理多个请求的话最好继承该类。
-需要实现onHandleIntent()方法执行后台操作。
+需要实现onHandleIntent()方法执行后台操作。   
 
 
 
