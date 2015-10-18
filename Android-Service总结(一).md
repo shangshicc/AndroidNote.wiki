@@ -5,8 +5,8 @@ Service是在后台长时间运行，不需要界面的组件。
 1. 其他组件通过调用startService()启动Service在后台执行某一个长时间的任务。
   当启动Service的组件生命周期结束后，Service依然可能在后台执行，它的生命周期不依赖于启动它的组件。
   在Service任务执行完后，如果需要停止Service，对象应该调用stopSelf()方法或其他组件调用stopService方法来停止运行Service。
-  否则会一直在后台运行，或者内存资源不够被导致Service停止运行。
-  当然，Service也有可能有多个请求需要同时处理
+  否则会一直在后台运行，或者内存资源不够被导致Service停止运行。   
+  当然，Service也有可能需要同时处理多个请求，这时候不需要执行stopSelf()
 2. 其他组件通过调用bindService()与Service绑定，绑定Service的组件可以与Service通信，也可以进行IPC通信。
   当绑定它的组件生命周期结束时，Service的生命周期也结束。  
 3. startService()与bindService()方法都调用。
