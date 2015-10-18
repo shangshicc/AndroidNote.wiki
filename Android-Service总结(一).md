@@ -4,8 +4,9 @@ Service是在后台长时间运行，不需要界面的组件。
 ####Service有3个功能： 
 1. 其他组件通过调用startService()启动Service在后台执行某一个长时间的任务。
   当启动Service的组件生命周期结束后，Service依然可能在后台执行，它的生命周期不依赖于启动它的组件。
-  在Service任务执行完后，对象应该调用stopSelf()方法或其他组件调用stopService方法来停止运行Service。
-  否则会一直在后台运行，除非内存资源不够被释放。
+  在Service任务执行完后，如果需要停止Service，对象应该调用stopSelf()方法或其他组件调用stopService方法来停止运行Service。
+  否则会一直在后台运行，或者内存资源不够被导致Service停止运行。
+  当然，Service也有可能有多个请求需要同时处理
 2. 其他组件通过调用bindService()与Service绑定，绑定Service的组件可以与Service通信，也可以进行IPC通信。
   当绑定它的组件生命周期结束时，Service的生命周期也结束。  
 3. startService()与bindService()方法都调用。
@@ -17,7 +18,11 @@ Service是在后台长时间运行，不需要界面的组件。
 ####Service的几个重要方法：
 创建Service需要继承Service类并实现相关的回调方法。这些方法处理Service的生命周期和Service与其他组件的绑定操作。 
 onCreate():在第一次创建Service时调用进行初始化操作，如果Service一直运行，则第二次开始不再调用该方法。 
-onStartCommand():调用startService时执行该方法，方法内部调用了onStart()方法。 
+onStartCommand():调用startService时Android系统执行该方法并且将intent传递给该方法，方法内部调用了onStart()方法。 然后返回一个整型值。
+整型值表示当Service调用onStartCommand()后被系统杀死，Service是否重新启动。
+START_NOT_STICKY：不重新启动Service。
+START_STICKY：重新启动Service并调用onStartCommand()，但是不传递最后一个intent，onStartCommand()中的Intent对象为空
+START_REDELIVER_INTENT：重新启动Service并调用onStartCommand()，并且传递最后一个intent
 onBind():调用bindService()时执行该方法。 
 onDestroy():最后执行，用来清理线程、已注册的监听器、接收器等资源。 
 
@@ -26,7 +31,7 @@ onDestroy():最后执行，用来清理线程、已注册的监听器、接收�
 当Service与其他组件绑定时，它不太可能被释放。 
 当Service在前台运行时，它几乎不可能被释放。 
 如果Service不与其他组件绑定，并且在后台执行时，系统会逐渐降低它在后台所有任务中的优先级，自然更容易被释放。
-如果被释放，当资源充足时，Service会重启。所以你要设计好重启后的操作。
+如果被释放，当资源充足时，Service可能会重启(取决于onStartCommand()返回值)。所以你要设计好重启后的操作。
 
 ####在manifest文件中声明
 略
@@ -37,6 +42,5 @@ Service类是Service的基础类，继承这个类的话需要自己创建新的
 2继承IntentService类
 IntentService类继承了Service类，实现了工作线程处理Service操作。如果不需要同时处理多个请求的话最好继承该类。
 需要实现onHandleIntent()方法执行后台操作。   
-
 
 
