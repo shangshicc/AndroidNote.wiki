@@ -2,14 +2,13 @@
 Service是在后台长时间运行，不需要界面的组件。 
 
 ####Service有3个功能： 
-1. 其他组件通过调用startService()启动Service在后台执行某一个长时间的任务。
+1. 其他组件（包括Service）通过调用startService()启动Service在后台执行某一个长时间的任务。
   当启动Service的组件生命周期结束后，Service依然可能在后台执行，它的生命周期不依赖于启动它的组件。
-  在Service任务执行完后，如果需要停止Service，对象应该调用stopSelf()方法或其他组件调用stopService方法来停止运行Service。
-  否则会一直在后台运行，或者内存资源不够被导致Service停止运行。   
-  当然，Service也有可能需要同时处理多个请求，这时候不需要执行stopSelf()
-2. 其他组件通过调用bindService()与Service绑定，绑定Service的组件可以与Service通信，也可以进行IPC通信。
+  在Service任务执行完后，如果需要停止Service，对象应该调用stopSelf()方法或其他组件调用stopService()方法来停止运行Service。否则会一直在后台运行，直到内存资源不够被导致Service停止运行。系统资源充足后，可能重新启动。（取决于onStartCommand()返回值）   
+  当然，Service也有可能需要同时处理多个请求，这时候不需要执行stopSelf()或者stopService
+2. 其他组件通过调用bindService()与Service绑定，绑定Service的组件可以与Service通信，甚至可以进行IPC通信。
   当绑定它的组件生命周期结束时，Service的生命周期也结束。  
-3. startService()与bindService()方法都调用。
+3. 后台执行且绑定其他组件。startService()与bindService()方法都调用。
 
 ####注意：
 如果在AndroidMainfest.xml文件的Service声明中不额外指定进程的话（android:process），Service执行时只会在当前线程中执行。
@@ -34,7 +33,7 @@ onDestroy():最后执行，用来清理线程、已注册的监听器、接收�
 如果被释放，当资源充足时，Service可能会重启(取决于onStartCommand()返回值)。所以你要设计好重启后的操作。
 
 ####在manifest文件中声明
-略
+<service>元素内的android：name属性必须声明。
 
 ####创建Service：
 1继承Service类
