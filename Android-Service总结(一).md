@@ -15,7 +15,7 @@ Service是在后台长时间运行，不需要界面的组件。
 所以，为了避免ANR错误，在需要的时候要创建新的线程来执行Service类中的任务。建议采用HandlerThread或者AsyncTask工具类来实现后台操作。
 
 ####Service的几个重要方法：
-创建Service需要继承Service类并实现相关的回调方法。这些方法处理Service的生命周期和Service与其他组件的绑定操作。 
+创建Service需要继承Service类（或者Service子类，比如IntentService）并实现相关的回调方法。这些方法处理Service的生命周期和Service与其他组件的绑定操作。 
 onCreate():在第一次创建Service时调用进行初始化操作，如果Service一直运行，则第二次开始不再调用该方法。 
 onStartCommand():调用startService时Android系统执行该方法并且将intent传递给该方法，方法内部调用了onStart()方法。 然后返回一个整型值。
 整型值表示当Service调用onStartCommand()后被系统杀死，Service是否重新启动。
