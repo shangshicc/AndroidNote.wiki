@@ -33,8 +33,8 @@ onDestroy():最后执行，用来清理线程、已注册的监听器、接收�
 如果被释放，当资源充足时，Service可能会重启(取决于onStartCommand()返回值)。所以你要设计好重启后的操作。
 
 ####在manifest文件中声明
-<service>元素内的android：name属性必须声明。
-
+<service>元素内的android:name属性必须声明。
+<service>元素内process,permission，exported属性
 ####创建Service：
 1继承Service类
 Service类是Service的基础类，继承这个类的话需要自己创建新的线程执行Service操作。    
