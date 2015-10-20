@@ -16,14 +16,14 @@ Service是在后台长时间运行，不需要界面的组件。
 
 ####Service的几个重要方法：
 创建Service需要继承Service类（或者Service子类，比如IntentService）并实现相关的回调方法。这些方法处理Service的生命周期和Service与其他组件的绑定操作。 
-onCreate():在第一次创建Service时调用进行初始化操作，如果Service一直运行，则第二次开始不再调用该方法。 
-onStartCommand():其他组件调用startService时Android系统调用该方法并且将intent传递给该方法，方法内部调用了onStart()方法。 然后返回一个整型值。如果仅需要实现功能2的话，不需要重写该方法。
+onCreate():在第一次创建Service时系统调用该方法进行一次性的安装程序（在onStartCommand()与onBind()之前调用），如果Service一直运行，则不需要调用该方法。 
+onStartCommand():其他组件调用startService时Android系统调用该方法并且将intent传递给该方法，方法内部调用了onStart()方法。 然后返回一个整型值。如果仅需要实现功能1的话，不需要重写该方法。
 整型值表示当Service调用onStartCommand()后被系统杀死，Service是否重新启动。
 START_NOT_STICKY：不重新启动Service。
 START_STICKY：重新启动Service并调用onStartCommand()，但是不传递最后一个intent，onStartCommand()中的Intent对象为空
 START_REDELIVER_INTENT：重新启动Service并调用onStartCommand()，并且传递最后一个intent
-onBind():其他组件调用bindService()时android系统调用该方法。 
-onDestroy():最后执行，用来清理线程、已注册的监听器、接收器等资源。 
+onBind():其他组件调用bindService()时android系统调用该方法。返回iBinder对象，如果仅需要实现功能2的话，返回null。
+onDestroy():当不再使用service时，系统调用该方法来清理线程、已注册的监听器、接收器等资源。 
 
 ####结束Service生命周期的特殊情况： 
 当内存过低时，系统会释放资源。 
@@ -34,7 +34,8 @@ onDestroy():最后执行，用来清理线程、已注册的监听器、接收�
 
 ####在manifest文件中声明
 <service>元素内的android:name属性必须声明。
-<service>元素内process,permission，exported属性
+<service>元素内process,permission，exported等属性。
+
 ####创建Service：
 1继承Service类
 Service类是Service的基础类，继承这个类的话需要自己创建新的线程执行Service操作。    
@@ -42,4 +43,6 @@ Service类是Service的基础类，继承这个类的话需要自己创建新的
 IntentService类继承了Service类，实现了工作线程处理Service操作。如果不需要同时处理多个请求的话最好继承该类。
 需要实现onHandleIntent()方法执行后台操作。   
 
-
+####启动Service
+startService(Intent intent)
+intent对象中可以保存数据给Service使用，Service中的onStartCommand()方法的参数中有intent对象
