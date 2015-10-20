@@ -40,9 +40,12 @@ onDestroy():当不再使用service时，系统调用该方法来清理线程、�
 1继承Service类
 Service类是Service的基础类，继承这个类的话需要自己创建新的线程执行Service操作。    
 2继承IntentService类
-IntentService类继承了Service类，实现了工作线程处理Service操作。如果不需要同时处理多个请求的话最好继承该类。
-需要实现onHandleIntent()方法执行后台操作。   
+IntentService类继承了Service类，使用工作线程处理Service启动请求(1次只能处理一个请求)。如果不需要同时处理多个请求的话最好继承该类，实现onHandleIntent()方法执行后台操作。 同时，也要实现构造方法给IntentService传递一个字符串作为线程名  
 
 ####启动Service
 startService(Intent intent)
-intent对象中可以保存数据给Service使用，Service中的onStartCommand()方法的参数中有intent对象
+intent对象中可以保存数据给Service使用，Service中的onStartCommand()方法的参数中有intent对象。
+组件调用startService()后，系统调用onCreate()或者onStartCommand()方法。
+
+####停止服务
+stopSelf()或stopService()方法
