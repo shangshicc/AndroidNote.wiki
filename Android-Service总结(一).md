@@ -15,15 +15,15 @@ Service是在后台长时间运行，不需要界面的组件。
 所以，为了避免ANR错误，在需要的时候要创建新的线程来执行Service类中的任务。建议采用HandlerThread或者AsyncTask工具类来实现后台操作。
 
 ####Service的几个重要方法：
-创建Service需要继承Service类（或者Service子类，比如IntentService）并实现相关的回调方法。这些方法处理Service的生命周期和Service与其他组件的绑定操作。 
-onCreate():在第一次创建Service时系统调用该方法进行一次性的安装程序（在onStartCommand()与onBind()之前调用），如果Service一直运行，则不需要调用该方法。 
-onStartCommand():其他组件调用startService时Android系统调用该方法并且将intent传递给该方法，方法内部调用了onStart()方法。 然后返回一个整型值。如果仅需要实现功能1的话，不需要重写该方法。
-整型值表示当Service调用onStartCommand()后被系统杀死，Service是否重新启动。
-START_NOT_STICKY：不重新启动Service。
-START_STICKY：重新启动Service并调用onStartCommand()，但是不传递最后一个intent，onStartCommand()中的Intent对象为空
-START_REDELIVER_INTENT：重新启动Service并调用onStartCommand()，并且传递最后一个intent
-onBind():其他组件调用bindService()时android系统调用该方法。返回iBinder对象，如果仅需要实现功能2的话，返回null。
-onDestroy():当不再使用service时，系统调用该方法来清理线程、已注册的监听器、接收器等资源。 
+创建Service需要继承Service类（或者Service子类，比如IntentService）并实现相关的回调方法。这些方法处理Service的生命周期和Service与其他组件的绑定操作。   
+onCreate():在第一次创建Service时系统调用该方法进行一次性的安装程序（在onStartCommand()与onBind()之前调用），如果Service一直运行，则不需要调用该方法。   
+onStartCommand():其他组件调用startService时Android系统调用该方法并且将intent传递给该方法，方法内部调用了onStart()方法。 然后返回一个整型值。如果仅需要实现功能1的话，不需要重写该方法。  
+整型值表示当Service调用onStartCommand()后被系统杀死，Service是否重新启动。  
+START_NOT_STICKY：不重新启动Service。  
+START_STICKY：重新启动Service并调用onStartCommand()，但是不传递最后一个intent，onStartCommand()中的Intent对象为空。  
+START_REDELIVER_INTENT：重新启动Service并调用onStartCommand()，并且传递最后一个intent。  
+onBind():其他组件调用bindService()时android系统调用该方法。返回iBinder对象，如果仅需要实现功能2的话，返回null。 
+onDestroy():当不再使用service时，系统调用该方法来清理线程、已注册的监听器、接收器等资源。  
 
 ####结束Service生命周期的特殊情况： 
 当内存过低时，系统会释放资源。    
