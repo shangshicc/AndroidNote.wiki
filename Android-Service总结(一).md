@@ -39,9 +39,9 @@ onDestroy():当不再使用service时，系统调用该方法来清理线程、�
 <service>元素内process,permission，exported等属性。
 
 ####创建Service：
-1继承Service类
+1. 继承Service类
 Service类是Service的基础类，继承这个类的话需要自己创建新的线程执行Service操作。    
-2继承IntentService类
+2. 继承IntentService类
 IntentService类继承了Service类，使用工作线程处理Service启动请求(1次只能处理一个请求)。如果不需要同时处理多个请求的话最好继承该类，实现onHandleIntent()方法执行后台操作。 同时，也要实现构造方法给IntentService传递一个字符串作为线程名  
 
 ####启动Service
