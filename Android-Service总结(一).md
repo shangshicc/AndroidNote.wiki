@@ -1,7 +1,7 @@
 ##Service 
-1. Service是在后台长时间运行，不需要界面的组件。 ------ background Service 
-2. Service是与其他app组件交互或者进行进程间通信的工具。 -----bound Service 
-####Service有3个功能： 
+1. Service是在后台长时间运行，不需要界面的组件。 ------ background Service   
+2. Service是与其他app组件交互或者进行进程间通信的工具。 -----bound Service   
+####Service的三个功能   
 1. 其他组件（包括Service）通过调用startService()启动Service在后台执行某一个长时间的任务。
   当启动Service的组件生命周期结束后，Service依然可能在后台执行，它的生命周期不依赖于启动它的组件。
   在Service任务执行完后，如果需要停止Service，对象应该调用stopSelf()方法或其他组件调用stopService()方法来停止运行Service。否则会一直在后台运行，直到内存资源不够导致Service停止运行。系统资源充足后，可能重新启动。（取决于onStartCommand()返回值）   
