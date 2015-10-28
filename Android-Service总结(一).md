@@ -51,3 +51,5 @@ intent对象中可以保存数据给Service使用，Service中的onStartCommand(
 
 ####停止服务
 stopSelf()或stopService()方法
+
+##bound Service  
