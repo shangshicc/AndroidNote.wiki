@@ -1,6 +1,6 @@
 ##Service 
-Service是在后台长时间运行，不需要界面的组件。 
-
+1. Service是在后台长时间运行，不需要界面的组件。 ------ background Service 
+2. Service是与其他app组件交互或者进行进程间通信的工具。 -----bound Service 
 ####Service有3个功能： 
 1. 其他组件（包括Service）通过调用startService()启动Service在后台执行某一个长时间的任务。
   当启动Service的组件生命周期结束后，Service依然可能在后台执行，它的生命周期不依赖于启动它的组件。
@@ -14,6 +14,7 @@ Service是在后台长时间运行，不需要界面的组件。
 如果在AndroidMainfest.xml文件的Service声明中不额外指定进程的话（android:process），Service执行时只会在当前线程中执行。
 所以，为了避免ANR错误，在需要的时候要创建新的线程来执行Service类中的任务。建议采用HandlerThread或者AsyncTask工具类来实现后台操作。
 
+##background Service 
 ####Service的几个重要方法：
 创建Service需要继承Service类（或者Service子类，比如IntentService）并实现相关的回调方法。这些方法处理Service的生命周期和Service与其他组件的绑定操作。   
 onCreate():在第一次创建Service时系统调用该方法进行一次性的安装程序（在onStartCommand()与onBind()之前调用），如果Service一直运行，则不需要调用该方法。   
