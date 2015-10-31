@@ -32,7 +32,7 @@ onDestroy():当不再使用service时，系统调用该方法来清理线程、�
 
 ---
 
-##Background Service 
+###Background Service 
 后台服务，需要自己开启线程执行耗时操作。
 它的生命周期不依赖于启动它的组件。要么发生内存不够而回收，然后根据onStartCommand()返回值决定是否重启、要么调用stopstopSelf()/stopService()停止、要么一直在后台运行。
 
