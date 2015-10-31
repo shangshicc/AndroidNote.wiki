@@ -1,4 +1,4 @@
-#Service 
+###Service 
 ####Service的三个功能   
 1. Service是在后台长时间运行，不需要界面的组件。 ------ Background Service   
 2. Service是与其他app组件交互或者进行进程间通信的工具。 -----Bound Service   
@@ -55,7 +55,7 @@ intent对象中可以保存数据给Service使用，Service中的onStartCommand(
 ####停止服务
 stopSelf()或stopService()方法
 
-##bound Service  
+###bound Service  
 client-server接口，允许组件间进行交互，或者进程间通信(IPC)
 ####类型:
 1. 同一个进程下与其他组件交互     ---------------Binder
