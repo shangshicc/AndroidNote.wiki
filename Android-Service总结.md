@@ -8,19 +8,6 @@
 <service>元素内的android:name属性必须声明。
 <service>元素内process,permission，exported等属性。
 
-####注意：
-如果在AndroidMainfest.xml文件的Service声明中不额外指定进程的话（android:process），Service执行时只会在当前线程中执行。
-所以，为了避免ANR错误，在需要的时候要创建新的线程来执行Service类中的任务。建议采用HandlerThread或者AsyncTask工具类来实现后台操作。
-
-##Background Service 
-后台服务，需要自己开启线程执行耗时操作。
-它的生命周期不依赖于启动它的组件。要么发生内存不够而回收，然后根据onStartCommand()返回值决定是否重启、要么调用stopstopSelf()/stopService()停止、要么一直在后台运行。
-
-####Background Service 类型
-1. 同时执行多个请求。 ------- Thread + Service
-2. 不同时执行多个请求。 --------- Handler + Service
-3. 执行一个请求后stop service。 --------- IntentService
-
 ####Service的几个重要方法：
 创建Service需要继承Service类（或者Service子类，比如IntentService）并实现相关的回调方法。这些方法处理Service的生命周期和Service与其他组件的绑定操作。   
 onCreate():在第一次创建Service时系统调用该方法进行一次性的安装程序（在onStartCommand()与onBind()之前调用），如果Service一直运行，则不需要调用该方法。   
@@ -30,16 +17,27 @@ START_NOT_STICKY：不重新启动Service。
 START_STICKY：重新启动Service并调用onStartCommand()，但是不传递最后一个intent，onStartCommand()中的Intent对象为空。  
 START_REDELIVER_INTENT：重新启动Service并调用onStartCommand()，并且传递最后一个intent。  
 onBind():其他组件调用bindService()时android系统调用该方法。返回iBinder对象，如果仅需要实现功能2的话，返回null。 
-onDestroy():当不再使用service时，系统调用该方法来清理线程、已注册的监听器、接收器等资源。  
+onDestroy():当不再使用service时，系统调用该方法来清理线程、已注册的监听器、接收器等资源。
 
 ####结束Service生命周期的特殊情况： 
 当内存过低时，系统会释放资源。    
 当Service与其他组件绑定时，它不太可能被释放。    
 当Service在前台运行时，它几乎不可能被释放。   
 如果Service不与其他组件绑定，并且在后台执行时，系统会逐渐降低它在后台所有任务中的优先级，自然更容易被释放。  
-如果被释放，当资源充足时，Service可能会重启(取决于onStartCommand()返回值)。所以你要设计好重启后的操作。  
+如果被释放，当资源充足时，Service可能会重启(取决于onStartCommand()返回值)。所以你要设计好重启后的操作。
 
+####注意：
+如果在AndroidMainfest.xml文件的Service声明中不额外指定进程的话（android:process），Service执行时只会在当前线程中执行。
+所以，为了避免ANR错误，在需要的时候要创建新的线程来执行Service类中的任务。建议采用HandlerThread或者AsyncTask工具类来实现后台操作。
+----------
+##Background Service 
+后台服务，需要自己开启线程执行耗时操作。
+它的生命周期不依赖于启动它的组件。要么发生内存不够而回收，然后根据onStartCommand()返回值决定是否重启、要么调用stopstopSelf()/stopService()停止、要么一直在后台运行。
 
+####Background Service 类型
+1. 同时执行多个请求。 ------- Thread + Service
+2. 不同时执行多个请求。 --------- Handler + Service
+3. 执行一个请求后stop service。 --------- IntentService
 
 ####创建Service：
 1. 继承Service类
@@ -58,9 +56,12 @@ stopSelf()或stopService()方法
 ##bound Service  
 client-server接口，允许组件间进行交互，或者进程间通信(IPC)
 ####类型:
-1. 同一个进程下与其他组件交互   
-2. 不同进程下与其他组件交互    
-3. 给其他app提供一些接口供app使用一些功能  
+1. 同一个进程下与其他组件交互     ---------------Binder
+2. 不同进程下与其他组件交互       ---------------Messenger
+3. 给其他app提供一些接口供app使用一些功能  --------------AIDL
+
+
+
 
 
   
