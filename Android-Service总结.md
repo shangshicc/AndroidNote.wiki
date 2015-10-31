@@ -28,8 +28,10 @@ onDestroy():当不再使用service时，系统调用该方法来清理线程、�
 
 ####注意：
 如果在AndroidMainfest.xml文件的Service声明中不额外指定进程的话（android:process），Service执行时只会在当前线程中执行。
-所以，为了避免ANR错误，在需要的时候要创建新的线程来执行Service类中的任务。建议采用HandlerThread或者AsyncTask工具类来实现后台操作。
-----------
+所以，为了避免ANR错误，在需要的时候要创建新的线程来执行Service类中的任务。建议采用HandlerThread或者AsyncTask工具类来实现后台操作。  
+
+***
+
 ##Background Service 
 后台服务，需要自己开启线程执行耗时操作。
 它的生命周期不依赖于启动它的组件。要么发生内存不够而回收，然后根据onStartCommand()返回值决定是否重启、要么调用stopstopSelf()/stopService()停止、要么一直在后台运行。
