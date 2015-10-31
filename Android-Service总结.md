@@ -55,6 +55,8 @@ intent对象中可以保存数据给Service使用，Service中的onStartCommand(
 ####停止服务
 stopSelf()或stopService()方法
 
+---
+
 ###bound Service  
 client-server接口，允许组件间进行交互，或者进程间通信(IPC)
 ####类型:
