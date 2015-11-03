@@ -1,5 +1,5 @@
 ##Notification,Notification.Builder,NotificationCompat.Builder
-Notification类的构造器  
+####初始化Notification  
 `public Notification(int icon, CharSequence tickerText, long when)`     
 `public Notification(Context context, int icon, CharSequence tickerText, long when, CharSequence contentTitle, CharSequence contentText, Intent contentIntent)`  
 `public Notification()`  
@@ -7,9 +7,9 @@ Notification类的构造器
 第二个构造器中初始化了Notification.Builder对象，并将返回值copy到了当前对象。   
 第三个构造器  
 
-##Notification.Builder中创建者模式的实现
+####Notification.Builder中创建者模式的实现
 
 
-##Notification的使用  
+####Notification的使用  
 
 
