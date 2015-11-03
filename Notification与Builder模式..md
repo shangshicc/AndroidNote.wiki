@@ -11,7 +11,7 @@ Notification的初始化方法有很多种，可以通过Notification本身的�
         this.icon = icon;  
         this.tickerText = tickerText;  
         this.when = when;  
-    }
+    }    
 第二个构造器中初始化了Notification.Builder对象，并将返回值copy到了当前对象。   
 
 第三个构造器  
